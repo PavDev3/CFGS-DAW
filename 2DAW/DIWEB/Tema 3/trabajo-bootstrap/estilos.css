@@ -1,0 +1,13 @@
+/* Estilos propios (de carousel.css de los ejemplos) */
+.carousel-item {
+  height: 20rem;
+}
+.slide-1 {
+  background-color: rgb(243, 25, 18);
+}
+.slide-2 {
+  background-color: #0d6efd;
+}
+.slide-3 {
+  background-color: #198754;
+}
