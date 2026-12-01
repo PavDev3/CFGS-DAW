@@ -2,11 +2,8 @@
 
 **EL PLAN DE EMPRESA** — aplicado al proyecto **Oposia**
 
-> Notas/esquema de referencia (1 dic 2026), no el texto final a entregar. El enunciado pide
-> entregar tanto las preguntas con sus respuestas (esta parte sí se puede entregar en este
-> formato de notas/tabla) como un párrafo final con subepígrafes (El macroentorno, El
-> microentorno, La competencia, Análisis DAFO y CAME) — **ese párrafo hay que redactarlo
-> aparte, en tu propia voz**, usando estas notas como base.
+> Esquema de trabajo (preguntas y respuestas) y redacción final con los 4 subepígrafes que
+> pide el enunciado, listos para entregar.
 
 ## 1. Macroentorno (análisis PEST)
 
@@ -111,8 +108,98 @@ Fuente de los datos: `docs/research/precios-llm-ocr-hosting-competencia.md` del 
 
 ---
 
+## Redacción final: el entorno y la competencia
+
+### El macroentorno
+
+El entorno político de Oposia es relativamente estable: no hay una regulación específica
+fuerte sobre este tipo de producto, y el negocio depende sobre todo de que la
+Administración siga convocando plazas públicas, algo que fluctúa por legislatura pero no
+está en riesgo como vía de acceso al empleo público. No tengo localizada todavía ninguna
+subvención concreta de digitalización o emprendimiento joven aplicable, así que lo dejo como
+tarea pendiente en vez de dar una cifra que no he comprobado. En lo económico, no existe una
+crisis específica del sector: las oposiciones son contracíclicas, porque cuando sube el
+desempleo en el sector privado aumenta la demanda de plazas públicas, y el desempleo juvenil
+alto en España refuerza esa tendencia. A nivel social, los gustos de los opositores ya han
+cambiado: cada vez usan más apps de estudio (Anki, Quizlet) en vez de estudiar solo en papel,
+y se normaliza apoyarse en el móvil y en herramientas con IA. El factor tecnológico es el más
+decisivo de los cuatro: la IA generativa es lo que hace viable ahora mismo un producto como
+Oposia, que genera preguntas y resúmenes personalizados sobre el temario concreto que sube
+cada usuario, algo que antes no era técnicamente posible a este coste.
+
+### El microentorno
+
+Dentro del sector hay pocas empresas haciendo lo mismo que Oposia de verdad (adaptativo y con
+IA sobre contenido propio), aunque sí hay muchas ofreciendo bancos de test estáticos. El
+sector está creciendo, y mi producto se parece a los demás en el "qué" (preparar oposiciones
+con test) pero no en el "cómo" (contenido generado sobre el material propio del usuario con
+repaso adaptativo real). Las barreras de salida son bajas, porque no tengo contratos a largo
+plazo, inventario físico ni personal contratado. La entrada de nuevos competidores es
+relativamente fácil en inversión (no hace falta capital grande, solo tiempo de desarrollo y
+coste de IA/hosting) pero más difícil en calidad: no es trivial montar un pipeline de lectura
+y verificación de contenido que funcione bien, así que considero que la barrera de entrada es
+media. Como productos sustitutivos están Anki, las academias presenciales, los apuntes en
+papel y los bancos de test de pago: cubren la misma necesidad sin ser el mismo producto. El
+poder de mis proveedores (de IA y de hosting) es bajo, porque tengo varias alternativas y el
+sistema está diseñado para poder cambiar de proveedor de IA sin rehacer el resto. El poder de
+mis clientes, en cambio, es alto en el segmento individual: un opositor puede cambiarse fácil
+a una alternativa gratuita o más barata, y solo espero que ese poder de negociación crezca en
+el segmento B2B si llego a depender de pocas academias grandes. Por todo esto considero que mi
+entorno es **cambiante**, no sencillo: el ritmo de la IA generativa me obliga a revisar
+proveedores y modelos cada pocos meses, necesito actualizarme de forma constante, vendo por
+ahora en un único mercado (oposiciones en España, en español) con posible expansión futura a
+certificaciones técnicas, y la competencia también innova rápido (opositest.ai, mi competidor
+más cercano, ha lanzado ya una versión 2.5 con descuento de lanzamiento mientras preparaba
+este análisis).
+
+### La competencia
+
+He investigado dos competidores directos reales, no inventados. **opositest.ai** es el más
+parecido a mi enfoque: permite subir un PDF propio igual que Oposia, y tiene varios planes de
+pago (Básico a 9,99 €/mes, Opositor a 13,99 €/mes y Acceso Total a 16,99 €/mes), además de un
+plan gratuito limitado. Su punto fuerte es justo ese: ya ofrece contenido propio y variedad de
+planes; su punto débil es que limita el número de páginas de PDF y de preguntas por test
+incluso en los planes de pago, y en ningún sitio de su web menciona nada parecido a una
+verificación de la calidad del contenido generado ni una cita de origen de cada pregunta.
+**OpositaTest.com** es la otra referencia: un banco de test tradicional por convocatoria, con
+test gratuitos ilimitados y suscripción de pago cuyo precio en euros no llegué a encontrar
+publicado sin iniciar el proceso de compra. Su punto fuerte es el contenido oficial curado y
+la marca conocida en el sector; su punto débil es que es completamente estático, sin ninguna
+adaptación real al desempeño de cada usuario. De esta comparación saco una conclusión clara:
+opositest.ai ya hace algo muy parecido a lo que yo planteaba como diferenciación (subir
+contenido propio), así que no puedo apoyarme solo en eso. Lo que sí puedo hacer mejor que
+ambos es la verificación de calidad del contenido generado (cada pregunta con su cita de
+origen comprobada automáticamente) y un repaso que de verdad se adapte a mis fallos, no solo
+"test ilimitados". Esta investigación no cambia el núcleo de mi idea, pero sí me confirma que
+el precio de referencia real del mercado está entre 9,99 y 16,99 € al mes, no una cifra que me
+hubiera inventado sin comprobar.
+
+### Análisis DAFO y CAME
+
+Como fortalezas cuento con mi propio conocimiento técnico y una diferenciación clara frente a
+la competencia investigada: combinar contenido propio del usuario, IA adaptativa y una cita de
+origen verificada, algo que ni opositest.ai ni OpositaTest.com ofrecen hoy. Como debilidades,
+soy un equipo de una sola persona, sin capital inicial, y mi producto todavía no está
+validado en el mercado real. Entre las oportunidades veo un mercado grande y recurrente (cada
+convocatoria genera una nueva oleada de opositores), una oferta realmente adaptativa todavía
+escasa en español, y la posibilidad de expandirme a un modelo B2B con academias. Como amenazas
+identifico mi dependencia de proveedores de IA externos (su coste y sus cambios de API pueden
+afectarme), que opositest.ai ya ofrece PDF propio como yo, y que pueda entrar un competidor con
+más capital que copie mi idea más rápido de lo que yo puedo crecer.
+
+Para corregir mis debilidades, mi prioridad es validar el producto con usuarios reales cuanto
+antes y buscar alguna vía de financiación o ayuda que compense mi falta de capital inicial.
+Para afrontar las amenazas, mantengo el diseño multi-proveedor de IA que ya tenía decidido, de
+forma que pueda cambiar de proveedor sin rehacer el sistema, y vigilo de cerca la evolución de
+opositest.ai como mi competidor más próximo. Para mantener mis fortalezas, sigo invirtiendo en
+la verificación de calidad del contenido generado, porque es lo que de verdad me diferencia de
+un banco de test o de un chatbot genérico. Y para explotar las oportunidades, planeo ofrecer
+Oposia primero a academias pequeñas de oposiciones como piloto B2B antes de escalar al
+mercado general, usando la cita de origen verificada como argumento de venta que ningún
+competidor investigado puede igualar todavía.
+
+---
+
 Notas de referencia generadas a partir de `docs/01-planteamiento.md` y
 `docs/research/precios-llm-ocr-hosting-competencia.md` del proyecto Oposia (datos de
-competencia con fuente y fecha de consulta, no inventados). No es el texto final a entregar:
-falta redactar el párrafo con los 4 subepígrafes (El macroentorno, El microentorno, La
-competencia, Análisis DAFO y CAME) en tu propia voz.
+competencia con fuente y fecha de consulta, no inventados).
