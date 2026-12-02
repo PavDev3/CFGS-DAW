@@ -1,8 +1,8 @@
 <?php
 // TODO (UT4): Leer cookies 'idioma' (por defecto 'es'), 'tema' (por defecto 'claro') y 'visitas'
-$idioma = 'es';
-$tema = 'claro';
-$visitas = 1;
+$idioma = $_COOKIE['idioma'] ?? 'es';
+$tema = $_COOKIE['tema'] ?? 'claro';
+$visitas = isset($_COOKIE['visitas']) ? (int) $_COOKIE['visitas'] : 1;
 $t = $textos[$idioma];
 ?>
 <!DOCTYPE html>

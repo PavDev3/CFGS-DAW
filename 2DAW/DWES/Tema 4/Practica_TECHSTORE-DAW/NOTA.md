@@ -23,4 +23,13 @@ hacer fork/rama propia de **ese** repositorio, no de este (`CFGS-DAW`). Esta cop
 para tenerlo a mano y trabajar la lógica; falta decidir si el resultado final también se
 sube a la rama propia del repositorio del profesor antes de entregar en Moodle.
 
-**Sin resolver todavía** — ningún `// TODO` completado.
+**Resuelto** — UT3 y UT4 completos, ver commits en la rama `nunez-pablo` del fork:
+<https://github.com/PavDev3/dwes2627/tree/nunez-pablo/Pablo/techstore-daw>
+
+PR hacia el repo del profesor (pendiente de que Pablo la abra, la API no permite
+abrir PRs contra un repo ajeno): <https://github.com/PavDev3/dwes2627/pull/new/nunez-pablo>
+
+**Pendiente de verdad**: la carpeta `/memoria` con el PDF (máx. 3 páginas) con
+capturas de DevTools/cookies y del archivo `sess_*` del servidor, que pide el
+enunciado — necesita un PHP corriendo de verdad con navegador, no se puede generar
+sin levantarlo.
