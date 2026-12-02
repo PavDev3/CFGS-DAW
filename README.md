@@ -24,12 +24,21 @@ En desarrollo continuo: se añaden prácticas, apuntes y proyectos regularmente.
 └── informe/
 
 2DAW/                 Segundo curso (en construcción)
+├── Despliegue/
+├── DIWEB/
+├── DWEC/
+├── DWES/
+├── GestoresContenido/
+├── InglesGS/
+├── IPE/
+├── ProyectoIntermodular/
+└── Webinars/
 
 Obsidian/             Bóveda de apuntes (por asignatura)
 ```
 
 - **1DAW/** — todo el material del primer curso.
-- **2DAW/** — se irá llenando durante el segundo curso.
+- **2DAW/** — material del segundo curso, organizado por asignatura (Despliegue de Aplicaciones Web, Diseño de Interfaces Web, Desarrollo Web en Entorno Cliente, Desarrollo Web en Entorno Servidor, Gestores de Contenido, Inglés, IPE, Proyecto Intermodular y Webinars). Cada carpeta sigue el patrón `TemaN/` o `UDn/` para los temas/unidades, con sus propios README cuando procede.
 - **Obsidian/** — apuntes en Markdown; se mantiene en la raíz como bóveda.
 
 ## Cómo usar
