@@ -10,10 +10,16 @@ Resumen funcional: banner de cookies con `setcookie()`/`$_COOKIE`, aceptar por P
 revocar por GET (`?revocar=1`), persistencia 30 días. Ampliación opcional: botón
 "Rechazar" con cookie `'no'` de 1 día.
 
-## Pendiente, sin resolver todavía
+## Resuelto
 
-No he resuelto el ejercicio, solo guardado el enunciado y el código de partida — pide
-confirmación si quieres que lo complete.
+Los 3 TODO completados en `politica_cookies.php`:
+
+1. `?revocar=1` por GET: `setcookie('cookies_aceptadas', '', time() - 3600, '/')` + redirigir.
+2. Formulario `aceptar` por POST: `setcookie('cookies_aceptadas', 'si', time() + 30*24*60*60, '/')` + redirigir.
+3. `$aceptadas = isset($_COOKIE['cookies_aceptadas'])`.
+
+No se ha hecho la ampliación opcional (botón "Rechazar"), solo lo pedido como obligatorio.
+Entregado en Moodle.
 
 ## Nota sobre la otra entrega de esta unidad
 
