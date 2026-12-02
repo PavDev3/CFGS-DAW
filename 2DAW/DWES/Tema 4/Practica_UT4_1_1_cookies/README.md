@@ -23,8 +23,7 @@ Entregado en Moodle.
 
 ## Nota sobre la otra entrega de esta unidad
 
-**Práctica de TECHSTORE-DAW** (misma UT4, cierra el **viernes 11 de diciembre, 00:00**) no
-tiene ningún enunciado ni documento adjunto en Moodle — la descripción de la tarea está
-vacía y no hay ningún recurso aparte (URL, PDF) con ese nombre en el índice del curso.
-Probablemente se explicó en clase; pendiente de preguntar al profesor o revisar apuntes
-propios antes de poder empezarla.
+**Práctica de TECHSTORE-DAW** (misma UT4, cierra el viernes 11 de diciembre) no tiene
+enunciado en Moodle, pero sí en el repositorio de la asignatura que enlaza Moodle
+("Repositorio DWES 2627", en WEBS DE REFERENCIA) — ver
+`2DAW/DWES/Tema 4/Practica_TECHSTORE-DAW/`.
