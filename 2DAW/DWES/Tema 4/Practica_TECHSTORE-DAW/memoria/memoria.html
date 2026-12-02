@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Memoria - TechStore DAW</title>
+<style>
+  @page { size: A4; margin: 14mm 16mm; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; color: #1a1a1a; }
+  h1 { font-size: 15pt; margin: 0 0 2px 0; }
+  h2 { font-size: 12pt; margin: 14px 0 4px 0; border-bottom: 1px solid #ccc; padding-bottom: 2px; }
+  .sub { color: #555; font-size: 9pt; margin-bottom: 10px; }
+  .row { display: flex; gap: 10px; margin: 6px 0; }
+  .row img { max-width: 100%; border: 1px solid #ddd; border-radius: 4px; }
+  .col { flex: 1; }
+  .caption { font-size: 8pt; color: #555; text-align: center; margin-top: 2px; }
+  pre { background: #f4f4f4; border: 1px solid #ddd; border-radius: 4px; padding: 6px 8px; font-size: 7.6pt; line-height: 1.25; white-space: pre-wrap; word-break: break-all; }
+  .pagebreak { page-break-before: always; }
+  .note { font-size: 9pt; color: #333; margin: 4px 0; }
+  .badge { display:inline-block; background:#2a4; color:#fff; border-radius:3px; padding:1px 6px; font-size:8pt; }
+  .badge.err { background:#c33; }
+  code { font-size: 9pt; }
+</style>
+</head>
+<body>
+
+<h1>Memoria técnica &mdash; Práctica TechStore DAW (UT3 + UT4)</h1>
+<div class="sub">Pablo Núñez &middot; DWES 2627 &middot; Evidencias de cookies, sesión PHP y seguridad CSRF</div>
+
+<h2>1. Cookies: creación, modificación y borrado</h2>
+<p class="note">Entorno de pruebas: contenedor Docker <code>php:8.2-apache</code> sirviendo el proyecto en
+<code>http://localhost:8099</code>. El panel de DevTools no es capturable por la herramienta de automatización
+usada, así que se documenta el estado real de las cookies mediante <code>Set-Cookie</code> HTTP (cabeceras crudas,
+equivalente a lo que muestra DevTools &rarr; Aplicación &rarr; Cookies) y capturas reales del navegador.</p>
+
+<div class="row">
+  <div class="col">
+    <img src="img/01-login.png">
+    <div class="caption">Login sin cookies de sesión todavía</div>
+  </div>
+  <div class="col">
+    <img src="img/02-catalogo-tras-login.png">
+    <div class="caption">Tras login: cookie <code>ultimo_usuario</code> creada (30 días) + <code>visitas</code></div>
+  </div>
+</div>
+
+<p class="note"><b>Creación</b> &mdash; respuesta HTTP al enviar el formulario de login:</p>
+<pre>Set-Cookie: PHPSESSID=94b041b288304b088449d0a3972662c0; path=/
+Set-Cookie: ultimo_usuario=admin; expires=Fri, 01 Jan 2027 08:03:49 GMT; Max-Age=2592000; path=/</pre>
+
+<p class="note"><b>Modificación</b> &mdash; al cambiar de tema (<code>?tema=oscuro</code>) y aumentar el contador de visitas:</p>
+<pre>Set-Cookie: tema=oscuro; expires=Wed, 09 Dec 2026 08:03:49 GMT; Max-Age=604800; path=/
+Set-Cookie: visitas=1; expires=Wed, 09 Dec 2026 08:03:49 GMT; Max-Age=604800; path=/</pre>
+
+<p class="note"><b>Borrado</b> &mdash; al pulsar "Reset Cookies" (<code>?reset_cookies=1</code>), <code>idioma</code>,
+<code>tema</code> y <code>visitas</code> se expiran con fecha pasada (equivalente a eliminarlas en DevTools):</p>
+<pre>Set-Cookie: idioma=deleted; expires=Thu, 01 Jan 1970 00:00:01 GMT; Max-Age=0; path=/
+Set-Cookie: tema=deleted; expires=Thu, 01 Jan 1970 00:00:01 GMT; Max-Age=0; path=/
+Set-Cookie: visitas=deleted; expires=Thu, 01 Jan 1970 00:00:01 GMT; Max-Age=0; path=/</pre>
+
+<div class="pagebreak"></div>
+
+<h2>2. Fichero de sesión <code>sess_*</code> antes y después de <code>logout.php</code></h2>
+<p class="note">El contenedor <code>php:8.2-apache</code> no define <code>session.save_path</code>, por lo que PHP
+usa por defecto el directorio temporal del sistema (<code>/tmp</code>), equivalente a <code>xampp/tmp</code> en
+una instalación XAMPP. Se inspeccionó el fichero real dentro del contenedor con
+<code>docker exec techstore-daw-test cat /tmp/sess_&lt;PHPSESSID&gt;</code>.</p>
+
+<p class="note"><b>Antes del logout</b> &mdash; sesión <code>8fea0ca09347216812b97fab21f49c74</code>, con el usuario
+autenticado, el catálogo cargado en sesión, el carrito vacío y el token CSRF generado:</p>
+<pre>usuario|a:2:{s:6:"nombre";s:5:"admin";s:3:"rol";s:5:"admin";}
+catalogo|a:6:{s:3:"P01";a:4:{s:6:"nombre";s:13:"Intel Core i5";s:9:"categoria";s:12:"Procesadores";s:6:"precio";d:180;s:5:"stock";i:15;} ... (P02-P06 omitidos por espacio) ...}
+carrito|a:0:{}
+token|s:64:"2f56c924b0d0e8cd0a31511673abbc4b65f313d13aa465deac1de00852953ff4";</pre>
+
+<div class="row">
+  <div class="col">
+    <img src="img/02-catalogo-tras-login.png">
+    <div class="caption">Sesión activa (fichero <code>sess_8fea0ca0...</code> presente en el servidor)</div>
+  </div>
+  <div class="col">
+    <img src="img/10-tras-logout-mismo-sessid.png">
+    <div class="caption">Tras <code>logout.php</code>: vuelta al login, sesión destruida</div>
+  </div>
+</div>
+
+<p class="note"><b>Después del logout</b> &mdash; comprobación directa en el servidor:</p>
+<pre>$ docker exec techstore-daw-test ls /tmp/sess_8fea0ca09347216812b97fab21f49c74
+ls: cannot access '/tmp/sess_8fea0ca09347216812b97fab21f49c74': No such file or directory</pre>
+<p class="note">El fichero de sesión desaparece del servidor: <code>logout.php</code> ejecuta
+<code>session_destroy()</code> y expira la cookie <code>PHPSESSID</code> correctamente. La cookie
+<code>ultimo_usuario</code> persiste (dura 30 días por diseño) y por eso el campo "Usuario" aparece
+precargado con <code>admin</code> en la pantalla de login tras cerrar sesión.</p>
+
+<div class="pagebreak"></div>
+
+<h2>3. Bloqueo de seguridad: token CSRF alterado</h2>
+<p class="note">En <code>carrito.php</code>, al confirmar el pedido se valida que el campo oculto
+<code>token</code> del formulario coincida con <code>$_SESSION['token']</code> generado en el login. Se
+manipuló el valor del campo oculto desde la consola del navegador antes de enviar el formulario, simulando
+un intento de alterar/falsificar el token.</p>
+
+<div class="row">
+  <div class="col">
+    <img src="img/05-carrito.png">
+    <div class="caption">Carrito con 2x Intel Core i5 (435.60&euro; con IVA), token real en el campo oculto</div>
+  </div>
+  <div class="col">
+    <img src="img/06-csrf-rechazado.png">
+    <div class="caption"><span class="badge err">Rechazado</span> token manipulado &rarr; "Token CSRF inválido o ausente."</div>
+  </div>
+</div>
+
+<pre>// Token real generado en sesión:
+token|s:64:"2f56c924b0d0e8cd0a31511673abbc4b65f313d13aa465deac1de00852953ff4";
+
+// Valor enviado tras manipular el campo oculto por JS en el navegador:
+token = "token-falso-manipulado-0000"
+
+// Resultado en carrito.php:
+"Token CSRF inválido o ausente." -> el pedido NO se procesa, el carrito y el stock no cambian.</pre>
+
+<p class="note"><b>Con el token real</b> (sin manipular), el pedido se confirma correctamente y el stock se
+descuenta:</p>
+
+<div class="row">
+  <div class="col">
+    <img src="img/07-pedido-confirmado.png">
+    <div class="caption"><span class="badge">Aceptado</span> "Pedido confirmado correctamente", carrito vaciado</div>
+  </div>
+  <div class="col">
+    <img src="img/08-admin-stock.png">
+    <div class="caption">Panel admin: stock de P01 (Intel Core i5) baja de 15 a 13 tras confirmar 2 unidades</div>
+  </div>
+</div>
+
+</body>
+</html>

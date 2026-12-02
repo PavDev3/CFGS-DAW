@@ -29,7 +29,12 @@ sube a la rama propia del repositorio del profesor antes de entregar en Moodle.
 PR hacia el repo del profesor (pendiente de que Pablo la abra, la API no permite
 abrir PRs contra un repo ajeno): <https://github.com/PavDev3/dwes2627/pull/new/nunez-pablo>
 
-**Pendiente de verdad**: la carpeta `/memoria` con el PDF (máx. 3 páginas) con
-capturas de DevTools/cookies y del archivo `sess_*` del servidor, que pide el
-enunciado — necesita un PHP corriendo de verdad con navegador, no se puede generar
-sin levantarlo.
+**Resuelto** — carpeta `/memoria` con `memoria.pdf` (3 páginas) generada levantando el
+proyecto en un contenedor Docker (`php:8.2-apache`, puerto 8099) y navegándolo con un
+navegador real (Playwright/Chrome). Incluye capturas reales del login, catálogo, carrito
+y panel admin, cabeceras `Set-Cookie` crudas (creación/modificación/borrado de cookies,
+equivalente a DevTools → Aplicación → Cookies, que no es capturable por la herramienta de
+automatización usada), el contenido del fichero `sess_*` antes del logout y su desaparición
+confirmada tras `logout.php` (comprobado con `docker exec ... ls`), y la prueba del bloqueo
+de seguridad al manipular el token CSRF del carrito (rechazo con token falso, aceptación con
+el token real).
