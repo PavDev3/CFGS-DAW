@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>3.7.2 - Pacientes con persistencia</title>
+</head>
+<body>
+  <button id="btn-abrir-modal">Nuevo paciente</button>
+
+  <table id="tabla-pacientes">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre completo</th>
+        <th>Especialidad</th>
+        <th>Fecha</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <dialog id="modal-paciente">
+    <form method="dialog" id="form-paciente">
+      <label>Nombre completo <input type="text" id="nombre" required></label><br>
+      <label>Especialidad
+        <select id="especialidad">
+          <option>Cardiología</option>
+          <option>Dermatología</option>
+          <option>Traumatología</option>
+          <option>Pediatría</option>
+        </select>
+      </label><br>
+      <label>Fecha de cita <input type="date" id="fecha" required></label><br>
+      <button value="cancelar">Cancelar</button>
+      <button value="guardar">Guardar cita</button>
+    </form>
+  </dialog>
+
+  <script src="3.7.2-pacientes-persistente.js"></script>
+</body>
+</html>

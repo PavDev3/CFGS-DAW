@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>3.7.4 - Carrito reactivo multi-pestaña</title>
+</head>
+<body>
+  <h2>Tienda de componentes</h2>
+
+  <button data-id="101" data-nombre="Cable Cat 6A" data-precio="4.50">Añadir Cable Cat 6A (4,50€)</button>
+  <button data-id="102" data-nombre="Switch 8 puertos" data-precio="22.90">Añadir Switch 8 puertos (22,90€)</button>
+  <button data-id="103" data-nombre="Router WiFi" data-precio="35.00">Añadir Router WiFi (35,00€)</button>
+
+  <button id="btnVaciar">Vaciar carrito</button>
+
+  <p>Artículos: <span id="numArticulos">0</span></p>
+  <p>Importe total: <span id="importeTotal">0.00</span> €</p>
+
+  <table id="tablaCarrito">
+    <thead>
+      <tr><th>Producto</th><th>Precio</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script src="3.7.4-carrito-multipestana.js"></script>
+</body>
+</html>
