@@ -1,23 +1,57 @@
-# Trabajo Bootstrap — origen de cada parte
+# Trabajo Bootstrap — Tienda de cómics
 
-`index.html` mezcla 4 plantillas (carrusel, blog, pricing y checkout) de `bootstrap-5.3.9-examples/` (Bootstrap por CDN, CSS propio en `estilos.css`).
+**Trabajo en equipo** (la tarea permite pareja): Pablo Núñez + [NACH089](https://github.com/NACH089) — repositorio
+de referencia del compañero: <https://github.com/NACH089/CFGS-DAW/tree/main/Dise%C3%B1oInterfacesWeb/TrabajoBootstrap>.
+Mismo código en ambos repos porque es una única entrega conjunta, no dos trabajos independientes.
 
-| Parte    | Ejemplo origen        | Dónde está en el origen                                            | Dónde está en `index.html` |
-| -------- | --------------------- | ------------------------------------------------------------------ | -------------------------- |
-| Carrusel | `carousel/index.html` | `<div id="myCarousel" class="carousel slide">` (líneas 233-361)    | líneas 12-33               |
-| Blog     | `blog/index.html`     | tarjeta `row g-0 border rounded overflow-hidden` (líneas ~299-340) | líneas 37-44               |
-| Pricing  | `pricing/index.html`  | `row row-cols-1 row-cols-md-3` con `card` (líneas 258-325)         | líneas 47-75               |
-| Carrito  | `checkout/index.html` | `h4` "Your cart" + `ul.list-group` (líneas 211-249)                | líneas 77-99               |
+Desplegado en: <https://comic.pablonunez.dev>
 
-## Atributos `data-bs-*` (están en la plantilla `carousel`)
+Web sencilla de venta de cómics con 4 pestañas, hecha con **Bootstrap 5.3.3** por CDN y un `estilos.css` mínimo.
 
-Son atributos que lee el JavaScript de Bootstrap (`bootstrap.bundle.min.js`), sin escribir JS propio:
+## Pestañas
 
-- `data-bs-ride="carousel"` (origen línea 233): el carrusel avanza solo.
-- `data-bs-target="#myCarousel"` (origen líneas 340-355): a qué carrusel afecta el botón (el `id`).
-- `data-bs-slide="prev|next"` (origen líneas 340-355): flecha anterior o siguiente.
+| Pestaña | Contenido | Componentes Bootstrap |
+| --- | --- | --- |
+| Colección | Carrusel + tarjetas de cómics | `carousel`, `card`, `row-cols-*` |
+| Carrito | Productos añadidos | `table`, `table-hover`, `img-thumbnail`, `btn` |
+| Envío | Formulario de datos | `row`/`col-*`, `form-control`, `btn` |
+| Factura | Resumen de compra | `table-bordered`, `badge`, utilidades de texto |
+
+## Secciones Bootstrap usadas (referencia Eniun)
+
+| Sección Eniun | Clases usadas en este trabajo | Dónde |
+| --- | --- | --- |
+| Sistema de columnas y contenedores | `container`, `row`, `col`, `col-md-*`, `col-12`, `row-cols-1`, `row-cols-md-3`, `g-3` | Layout general, cards y formulario |
+| Texto, tipografía y colores | `display-6`, `h4`/`h5`, `fw-bold`, `small`, `text-body-secondary`, `text-end`, `text-center`, `bg-light`, `text-bg-success` | Títulos, textos secundarios y estado |
+| Tablas | `table`, `table-hover`, `table-bordered`, `table-dark`, `table-light`, `table-responsive`, `align-middle` | Carrito y factura |
+| Imágenes | `img-fluid`, `img-thumbnail`, `card-img-top`, `d-block`, `w-100` | Carrusel, cards y miniaturas del carrito |
+| Botones | `btn`, `btn-sm`, `btn-dark`, `btn-outline-dark`, `btn-outline-danger`, `btn-outline-secondary` | Acciones en todas las pestañas |
+
+## Atributos `data-bs-*`
+
+- `data-bs-toggle="tab"` + `data-bs-target="#..."`: cambia de pestaña.
+- `data-bs-ride="carousel"`: arranca el carrusel.
+- `data-bs-target="#comicCarousel"` + `data-bs-slide="prev|next"`: controla el carrusel.
+
+## Carrito funcional
+
+- Botones `Añadir` con `data-price`: leen título e imagen de su `card`.
+- Script al final de `index.html`: agrupa por título, suma cantidades y recalcula el total.
+- `Quitar` elimina la línea; el carrito muestra `img-thumbnail` con la imagen del cómic.
+
+## Flujo de compra
+
+- `Tramitar pedido` usa `bootstrap.Tab` para abrir la pestaña Envío.
+- `Guardar envío` valida los campos (`novalidate` + `was-validated`) y muestra `alert alert-success`.
+- El aviso incluye `Ver factura`: usa `bootstrap.Tab` para abrir la factura ya rellena.
+- Al guardar, `pintarFactura()` rellena fecha, cliente, líneas del carrito y total (con 3 € de envío).
+
+## Portadas
+
+- Imágenes reales de las portadas desde Open Library (`covers.openlibrary.org`): Watchmen, Maus y Akira.
 
 ## CSS propio (`estilos.css`)
 
-- `.carousel-item { height }` → de `carousel/carousel.css`.
-- `.slide-1/.slide-2` → colores de fondo propios en lugar de imágenes.
+- Carrusel y cards usan `object-fit: contain` para mostrar la portada vertical completa.
+- El carrusel tiene fondo oscuro y el título queda debajo de la imagen.
+- Miniaturas del carrito en vertical (48×64).

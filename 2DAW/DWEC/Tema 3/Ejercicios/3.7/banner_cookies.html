@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>3.7.5 - Banner de consentimiento RGPD</title>
+  <style>
+    #banner-cookies {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #222;
+      color: #fff;
+      padding: 1em;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h2>Página de la empresa</h2>
+  <p>Contenido normal de la web...</p>
+
+  <button id="btnRestablecer">Restablecer Consentimiento</button>
+
+  <div id="banner-cookies">
+    <p>Usamos cookies para mejorar tu experiencia. ¿Aceptas la política de cookies?</p>
+    <button id="btnAceptar">Aceptar Todas</button>
+    <button id="btnRechazar">Rechazar</button>
+  </div>
+
+  <script src="banner_cookies.js"></script>
+</body>
+</html>

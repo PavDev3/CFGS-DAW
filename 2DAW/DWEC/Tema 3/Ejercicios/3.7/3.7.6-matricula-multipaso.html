@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>3.7.6 - Asistente de matrícula multipaso</title>
+</head>
+<body>
+  <h2>Matrícula DWEC</h2>
+
+  <section id="fase1">
+    <h3>Paso 1: Datos personales</h3>
+    <label>Nombre <input type="text" id="nombre"></label><br>
+    <label>DNI <input type="text" id="dni"></label><br>
+    <button id="btnSiguiente">Siguiente</button>
+  </section>
+
+  <section id="fase2" hidden>
+    <h3>Paso 2: Módulos solicitados</h3>
+    <label><input type="checkbox" value="DWEC"> DWEC</label>
+    <label><input type="checkbox" value="DWES"> DWES</label>
+    <label><input type="checkbox" value="DIW"> DIW</label><br>
+    <button id="btnAtras">Atrás</button>
+    <button id="btnConfirmar">Confirmar Matrícula</button>
+  </section>
+
+  <section id="resumen" hidden>
+    <h3>Matrícula confirmada</h3>
+    <p id="textoResumen"></p>
+  </section>
+
+  <script src="3.7.6-matricula-multipaso.js"></script>
+</body>
+</html>
