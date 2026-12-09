@@ -1,0 +1,196 @@
+ESTRUCTURA BÁSICA
+<!DOCTYPE html> Declara un documento HTML5
+<html> Contiene todo el documento
+<head> Metadatos y configuración
+<meta> Define metadatos, como la codificación
+<title> Título de la pestaña
+<link> Enlaza recursos externos, como CSS
+<style> Contiene CSS interno
+<script> Incluye o enlaza JavaScript
+<body> Contenido de la página
+
+ELEMENTOS SEMÁNTICOS
+<header> Cabecera de página o sección
+<nav> Enlaces principales de navegación
+<main> Contenido principal
+<section> Sección temática
+<article> Contenido independiente, como una noticia
+<aside> Contenido complementario
+<footer> Pie de página o sección
+<address> Información de contacto
+<h1> Encabezado de nivel 1, máxima importancia
+<h2> Encabezado de nivel 2
+<h3> Encabezado de nivel 3
+<h4> Encabezado de nivel 4
+<h5> Encabezado de nivel 5
+<h6> Encabezado de nivel 6
+
+AGRUPACIÓN DE CONTENIDO
+<p> Párrafo
+<hr> Separación temática
+<pre> Conserva espacios y saltos de línea
+<blockquote> Cita extensa en bloque
+<div> Contenedor genérico en bloque
+<figure> Contenido independiente, como una imagen
+<figcaption> Leyenda de un figure
+
+LISTAS
+<ol> Lista ordenada
+<ul> Lista sin orden
+<li> Elemento de una lista
+<dl> Lista de términos y descripciones
+<dt> Término
+<dd> Descripción del término
+
+TEXTO EN LÍNEA
+<strong> Texto de especial importancia
+<b> Destaca texto visualmente
+<em> Énfasis
+<i> Texto en voz o estilo diferente
+<u> Anotación generalmente subrayada
+<s> Texto que ya no es correcto
+<mark> Texto resaltado por su relevancia
+<small> Aclaraciones o avisos legales
+<sub> Subíndice
+<sup> Superíndice
+<cite> Título de una obra
+<q> Cita breve
+<dfn> Término que se está definiendo
+<abbr> Abreviatura
+<time> Fecha u hora
+<span> Contenedor genérico en línea
+<br> Salto de línea
+<wbr> Punto donde se permite cortar una línea
+<code> Fragmento de código
+<kbd> Entrada del usuario, como una tecla
+<var> Variable
+<samp> Salida de un programa
+
+ENLACES Y MARCADORES
+<a> Hiperenlace
+href="pagina.html" Enlaza otra página
+href="#seccion" Enlaza una sección de esta página
+id="seccion" Identifica el destino del enlace
+href="otra.html#seccion" Enlaza una sección de otra página
+href="mailto:correo@web.com" Abre el correo
+href="tel:+34600000000" Inicia una llamada
+target="_blank" Abre otra pestaña o ventana
+download Solicita descargar el recurso
+
+TABLAS
+<table> Tabla
+<caption> Título de la tabla
+<tr> Fila
+<th> Celda de encabezado
+<td> Celda de datos
+<thead> Grupo de filas de cabecera
+<tbody> Grupo de filas de datos
+<tfoot> Grupo de filas de pie
+<colgroup> Grupo de columnas
+<col> Define propiedades de una columna
+colspan="2" Ocupa dos columnas
+rowspan="2" Ocupa dos filas
+
+FORMULARIOS
+<form> Formulario
+<fieldset> Agrupa campos relacionados
+<legend> Título de un fieldset
+<label> Etiqueta de un campo
+<input> Control de entrada
+<button> Botón
+<select> Selector de opciones
+<option> Opción de un selector
+<optgroup> Agrupa opciones
+<datalist> Sugerencias para un input
+<textarea> Campo de texto de varias líneas
+
+TIPOS DE INPUT
+type="text" Texto de una línea
+type="password" Contraseña con caracteres ocultos
+type="email" Correo electrónico
+type="number" Número
+type="tel" Teléfono
+type="url" Dirección web
+type="search" Búsqueda
+type="date" Fecha
+type="time" Hora
+type="month" Mes y año
+type="week" Semana y año
+type="color" Selector de color
+type="range" Barra deslizante
+type="file" Selección de archivos
+type="checkbox" Casilla independiente
+type="radio" Una opción por grupo con igual name
+type="submit" Envía el formulario
+type="reset" Restaura los valores iniciales
+type="button" Botón de propósito general
+type="image" Botón de envío con imagen
+type="hidden" Dato oculto del formulario
+
+ATRIBUTOS DE FORMULARIOS
+action Destino de los datos
+method Método de envío: GET o POST
+for Identificador del campo asociado al label
+id Identificador único del elemento
+name Nombre del dato enviado
+value Valor inicial o enviado
+placeholder Pista dentro del campo
+required Campo obligatorio
+readonly Impide editar; el valor se envía
+disabled Desactiva el campo; no se envía
+autofocus Solicita el foco inicial
+maxlength Máximo de caracteres
+minlength Mínimo de caracteres
+min Valor mínimo
+max Valor máximo
+step Incremento permitido
+size Tamaño visible del control
+pattern Patrón de validación
+checked Casilla o radio marcado inicialmente
+selected Opción seleccionada inicialmente
+multiple Permite varios valores
+list Vincula un input con un datalist
+rows Filas visibles de un textarea
+cols Anchura visible de un textarea
+
+MULTIMEDIA Y CONTENIDO INCRUSTADO
+<img> Imagen
+<iframe> Página incrustada
+<video> Vídeo
+<audio> Audio
+<source> Fuente alternativa de multimedia
+<embed> Contenido externo incrustado
+<object> Recurso externo incrustado
+<canvas> Lienzo para dibujar mediante JavaScript
+<svg> Gráficos vectoriales
+
+ATRIBUTOS DE MULTIMEDIA
+src Ruta del recurso
+alt Alternativa textual de una imagen
+title Información adicional del elemento
+width Anchura
+height Altura
+controls Muestra controles de reproducción
+autoplay Solicita reproducción automática
+muted Silencia el audio
+loop Repite la reproducción
+poster Imagen previa del vídeo
+allowfullscreen Permite pantalla completa en un iframe
+
+ATRIBUTOS GENERALES
+id Identificador único
+class Clases reutilizables
+style CSS aplicado al elemento
+lang Idioma del contenido
+
+ETIQUETAS SIN CIERRE
+<meta>
+<link>
+<hr>
+<br>
+<wbr>
+<img>
+<input>
+<source>
+<col>
+<embed>
