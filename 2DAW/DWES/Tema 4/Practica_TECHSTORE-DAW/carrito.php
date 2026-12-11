@@ -12,6 +12,9 @@ if (!isset($_SESSION['usuario'])) {
 
 $alerta = '';
 $tipo_alerta = 'alerta-ok';
+if (!isset($_SESSION['tipo_envio']) || !in_array($_SESSION['tipo_envio'], ['estandar', 'urgente'], true)) {
+    $_SESSION['tipo_envio'] = 'estandar';
+}
 
 // TODO (UT3/UT4): Procesar acciones POST:
 // 1. Vaciar carrito o eliminar línea
@@ -29,6 +32,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $idEliminar = filter_input(INPUT_POST, 'id_producto');
         unset($_SESSION['carrito'][$idEliminar]);
         $alerta = 'Producto eliminado del carrito.';
+    } elseif ($accion === 'envio') {
+        $tipoEnvio = filter_input(INPUT_POST, 'tipo_envio');
+        if (in_array($tipoEnvio, ['estandar', 'urgente'], true)) {
+            $_SESSION['tipo_envio'] = $tipoEnvio;
+        }
     } elseif ($accion === 'confirmar') {
         $tokenRecibido = filter_input(INPUT_POST, 'token');
 
@@ -36,13 +44,25 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $alerta = 'Token CSRF inválido o ausente.';
             $tipo_alerta = 'alerta-error';
         } else {
-            foreach ($_SESSION['carrito'] as $idProducto => $cantidad) {
-                if (isset($_SESSION['catalogo'][$idProducto])) {
+            try {
+                foreach ($_SESSION['carrito'] as $idProducto => $cantidad) {
+                    $producto = $_SESSION['catalogo'][$idProducto] ?? null;
+                    if ($producto === null || $cantidad > $producto['stock']) {
+                        $nombreProducto = $producto['nombre'] ?? 'Producto desconocido';
+                        throw new Exception('Stock insuficiente para el producto: ' . $nombreProducto);
+                    }
+                }
+
+                foreach ($_SESSION['carrito'] as $idProducto => $cantidad) {
                     $_SESSION['catalogo'][$idProducto]['stock'] -= $cantidad;
                 }
+                $_SESSION['carrito'] = [];
+                $_SESSION['tipo_envio'] = 'estandar';
+                $alerta = 'Pedido confirmado correctamente.';
+            } catch (Exception $e) {
+                $alerta = $e->getMessage();
+                $tipo_alerta = 'alerta-error';
             }
-            $_SESSION['carrito'] = [];
-            $alerta = 'Pedido confirmado correctamente.';
         }
     }
 }
@@ -99,9 +119,26 @@ require_once 'includes/cabecera.php';
         <button type="submit" class="btn btn-danger">Vaciar carrito</button>
     </form>
 
-    <!-- TODO (UT3): Mostrar el total calculado usando procesarTotalCarrito() -->
+    <!-- Total de productos y gastos de envío -->
     <?php $total = procesarTotalCarrito($_SESSION['carrito'], $_SESSION['catalogo'], function ($t) { return $t; }); ?>
     <h3>Total Pedido: <?php echo number_format($total, 2); ?> €</h3>
+
+    <form method="POST" action="carrito.php">
+        <input type="hidden" name="accion" value="envio">
+        <label for="tipo_envio">Tipo de envío:</label>
+        <select id="tipo_envio" name="tipo_envio">
+            <option value="estandar" <?php echo $_SESSION['tipo_envio'] === 'estandar' ? 'selected' : ''; ?>>Estándar</option>
+            <option value="urgente" <?php echo $_SESSION['tipo_envio'] === 'urgente' ? 'selected' : ''; ?>>Urgente</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Guardar envío</button>
+    </form>
+
+    <?php
+    $gastosEnvio = empty($_SESSION['carrito']) ? 0 : ($_SESSION['tipo_envio'] === 'urgente' ? 10 : 5);
+    $totalFinal = $total + $gastosEnvio;
+    ?>
+    <p>Gastos de envío: <?php echo $gastosEnvio == 0 ? 'GRATIS' : number_format($gastosEnvio, 2) . ' €'; ?></p>
+    <h3>Total Final: <?php echo number_format($totalFinal, 2); ?> €</h3>
 
     <!-- Formulario protegido con Token CSRF (UT4) -->
     <form method="POST" action="carrito.php" style="margin-top: 1.5rem;">
