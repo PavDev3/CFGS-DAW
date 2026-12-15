@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Widget de terceros</title>
+</head>
+<body>
+  <p>Widget externo cargado.</p>
+  <button onclick="window.top.location = 'http://localhost:8004/widget_terceros'">
+    Intentar redirigir ventana superior
+  </button>
+
+  <script>
+    alert("Script en ejecución dentro del widget");
+  </script>
+</body>
+</html>

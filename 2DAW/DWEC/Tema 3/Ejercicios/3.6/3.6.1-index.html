@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>3.6.1 - Comunicación con iframe</title>
+</head>
+<body>
+  <h2>Contenedor</h2>
+  <input type="text" id="txtMensaje" placeholder="Escribe algo...">
+  <button id="btn-enviar">Enviar al Marco</button>
+
+  <br><br>
+  <iframe id="marcoTexto" src="3.6.1-marco.html" width="500" height="150"
+          style="border:1px solid #aaa;"></iframe>
+
+  <script>
+    document.getElementById('btn-enviar').addEventListener('click', () => {
+      const texto = document.getElementById('txtMensaje').value;
+      const marco = document.getElementById('marcoTexto');
+      const parrafo = marco.contentDocument.getElementById('salidaMarco');
+      parrafo.textContent = texto;
+    });
+  </script>
+</body>
+</html>
