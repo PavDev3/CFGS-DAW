@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>3.6.5 - Aislamiento con sandbox</title>
+  <style>
+    button { margin: 4px; padding: 6px 12px; cursor: pointer; }
+    iframe { margin-top: 12px; border: 2px solid #333; }
+    #estado { margin-top: 8px; font-weight: bold; color: #555; }
+  </style>
+</head>
+<body>
+  <h2>Visor sandbox — iframe de contenido externo</h2>
+
+  <button onclick="aplicarModo('')">Modo Estricto (sandbox="")</button>
+  <button onclick="aplicarModo('allow-scripts')">Modo Scripts (sandbox="allow-scripts")</button>
+  <button onclick="aplicarModo(null)">Modo Abierto (sin sandbox)</button>
+
+  <p id="estado">Modo actual: —</p>
+
+  <iframe id="marco-widget" src="3.6.5-widget_terceros.html"
+          width="500" height="200"></iframe>
+
+  <script>
+    function aplicarModo(sandbox) {
+      const iframe = document.getElementById('marco-widget');
+      const estado = document.getElementById('estado');
+
+      // Clona el iframe para forzar recarga del contenido
+      const nuevo = iframe.cloneNode(false);
+      nuevo.src = '3.6.5-widget_terceros.html';
+
+      if (sandbox === null) {
+        nuevo.removeAttribute('sandbox');
+        estado.textContent = 'Modo actual: Abierto (sin sandbox) — riesgo total';
+      } else {
+        nuevo.setAttribute('sandbox', sandbox);
+        if (sandbox === '') {
+          estado.textContent = 'Modo actual: Estricto (sandbox="") — scripts bloqueados';
+        } else {
+          estado.textContent = `Modo actual: Scripts (sandbox="${sandbox}") — JS permitido, top.location bloqueado`;
+        }
+      }
+
+      iframe.replaceWith(nuevo);
+    }
+
+    // Iniciar en modo estricto
+    aplicarModo('');
+  </script>
+</body>
+</html>
