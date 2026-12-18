@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>4.1.2 – Menú Math</title>
+</head>
+<body>
+<script>
+  // Número aleatorio entre 0 y 10 (con decimales)
+  const n = Math.random() * 10;
+  alert("Número aleatorio generado: " + n.toFixed(4));
+
+  let opcion;
+  do {
+    opcion = prompt(
+      "MENÚ MATH  (n = " + n.toFixed(4) + ")\n" +
+      "1. Redondear al alza (Math.ceil)\n" +
+      "2. Redondear a la baja (Math.floor)\n" +
+      "3. Raíz cuadrada (Math.sqrt)\n" +
+      "4. Cuadrado (n²)\n" +
+      "5. Generar aleatorio entre 0 y 100\n" +
+      "6. Salir\n\n" +
+      "Elige una opción:"
+    );
+
+    switch (opcion) {
+      case "1":
+        alert("Math.ceil(" + n.toFixed(4) + ") = " + Math.ceil(n));
+        break;
+      case "2":
+        alert("Math.floor(" + n.toFixed(4) + ") = " + Math.floor(n));
+        break;
+      case "3":
+        alert("Math.sqrt(" + n.toFixed(4) + ") = " + Math.sqrt(n).toFixed(4));
+        break;
+      case "4":
+        alert(n.toFixed(4) + "² = " + (n * n).toFixed(4));
+        break;
+      case "5": {
+        const aleatorio = Math.floor(Math.random() * 101);
+        alert("Aleatorio entre 0 y 100: " + aleatorio);
+        break;
+      }
+      case "6":
+        alert("Saliendo...");
+        break;
+      default:
+        if (opcion !== null) alert("Opción no válida. Elige entre 1 y 6.");
+    }
+  } while (opcion !== "6" && opcion !== null);
+</script>
+</body>
+</html>

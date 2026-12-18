@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>4.1.1.1 – Menú de Fechas</title>
+</head>
+<body>
+<script>
+  let opcion;
+  do {
+    opcion = prompt(
+      "MENÚ DE FECHAS\n" +
+      "1. Mostrar la fecha actual\n" +
+      "2. Fecha actual + 10 días\n" +
+      "3. Fecha actual − 15 días\n" +
+      "4. Salir\n\n" +
+      "Elige una opción:"
+    );
+
+    const hoy = new Date();
+
+    switch (opcion) {
+      case "1":
+        alert("Fecha actual: " + hoy.toLocaleDateString("es-ES"));
+        break;
+      case "2": {
+        const mas10 = new Date(hoy);
+        mas10.setDate(hoy.getDate() + 10);
+        alert("Fecha + 10 días: " + mas10.toLocaleDateString("es-ES"));
+        break;
+      }
+      case "3": {
+        const menos15 = new Date(hoy);
+        menos15.setDate(hoy.getDate() - 15);
+        alert("Fecha − 15 días: " + menos15.toLocaleDateString("es-ES"));
+        break;
+      }
+      case "4":
+        alert("Saliendo...");
+        break;
+      default:
+        if (opcion !== null) alert("Opción no válida. Elige entre 1 y 4.");
+    }
+  } while (opcion !== "4" && opcion !== null);
+</script>
+</body>
+</html>
