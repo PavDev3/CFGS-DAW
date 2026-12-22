@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Herramientas para manipular imágenes, audio y vídeo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11pt; color: #1a1a1a; background: #fff; line-height: 1.6; }
+    .portada { page-break-after: always; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 100vh; text-align: center; background: linear-gradient(135deg, #1a237e 0%, #0d47a1 50%, #1565c0 100%); color: white; padding: 40px; }
+    .portada h1 { font-size: 26pt; font-weight: 700; margin-bottom: 16px; line-height: 1.3; }
+    .portada .subtitulo { font-size: 14pt; opacity: 0.85; margin-bottom: 32px; }
+    .portada .meta { background: rgba(255,255,255,0.15); border-radius: 12px; padding: 24px 40px; display: inline-block; }
+    .portada .meta p { font-size: 11pt; margin: 6px 0; }
+    .portada .meta strong { font-size: 12pt; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 48px; }
+    h2 { font-size: 16pt; color: #0d47a1; border-bottom: 3px solid #0d47a1; padding-bottom: 8px; margin: 36px 0 16px; }
+    h3 { font-size: 13pt; color: #1565c0; margin: 24px 0 10px; }
+    h4 { font-size: 11pt; color: #333; margin: 16px 0 6px; font-weight: 600; }
+    p { margin-bottom: 10px; text-align: justify; }
+    ul, ol { margin: 8px 0 12px 24px; }
+    li { margin-bottom: 4px; }
+    .criterio-label { display: inline-block; background: #e3f2fd; color: #0d47a1; border: 1px solid #90caf9; border-radius: 4px; padding: 2px 8px; font-size: 9pt; font-weight: 600; margin-bottom: 8px; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: 10pt; }
+    th { background: #0d47a1; color: white; padding: 10px 12px; text-align: left; }
+    td { padding: 8px 12px; border-bottom: 1px solid #e0e0e0; }
+    tr:nth-child(even) td { background: #f5f9ff; }
+    tr:hover td { background: #e8f0fe; }
+    .tool-card { background: #f8f9fa; border-left: 4px solid #1565c0; padding: 14px 18px; margin: 12px 0; border-radius: 0 8px 8px 0; }
+    .tool-card h4 { margin: 0 0 6px; color: #0d47a1; }
+    .tool-card .tags { margin-top: 8px; }
+    .tag { display: inline-block; background: #e3f2fd; color: #1565c0; border-radius: 20px; padding: 2px 10px; font-size: 8.5pt; margin: 2px 2px 0 0; }
+    .tag.libre { background: #e8f5e9; color: #2e7d32; }
+    .tag.propietario { background: #fff3e0; color: #e65100; }
+    .tag.online { background: #f3e5f5; color: #7b1fa2; }
+    .code-block { background: #1e1e2e; color: #cdd6f4; font-family: 'Courier New', monospace; font-size: 9.5pt; padding: 16px 20px; border-radius: 8px; margin: 12px 0; overflow-x: auto; line-height: 1.5; }
+    .code-block .keyword { color: #89b4fa; }
+    .code-block .attr { color: #89dceb; }
+    .code-block .value { color: #a6e3a1; }
+    .code-block .comment { color: #6c7086; }
+    .info-box { background: #e8f5e9; border-left: 4px solid #4caf50; padding: 12px 16px; margin: 12px 0; border-radius: 0 8px 8px 0; }
+    .warn-box { background: #fff8e1; border-left: 4px solid #ffc107; padding: 12px 16px; margin: 12px 0; border-radius: 0 8px 8px 0; }
+    .section-intro { background: #e3f2fd; padding: 14px 18px; border-radius: 8px; margin-bottom: 20px; font-style: italic; color: #1565c0; }
+    @media print {
+      .portada { page-break-after: always; min-height: 100vh; }
+      h2 { page-break-before: auto; }
+      .tool-card, .code-block, table { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<div class="portada">
+  <h1>Herramientas para manipular imágenes, audio y vídeo</h1>
+  <p class="subtitulo">Diseño de Interfaces Web — Tema 4<br>RA3 criterios d) a h)</p>
+  <div class="meta">
+    <p><strong>Alumno:</strong> Pablo Núñez Fernández</p>
+    <p><strong>Módulo:</strong> Diseño de Interfaces Web (DIWEB)</p>
+    <p><strong>Curso:</strong> 2.º DAW — IES Kursaal</p>
+    <p><strong>Fecha:</strong> Diciembre 2026</p>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ÍNDICE -->
+<h2>Índice</h2>
+<ol>
+  <li>Introducción al multimedia en diseño web</li>
+  <li>Herramientas para manipular imágenes digitales (criterios d y e)</li>
+  <li>Herramientas para manipular audio digital (criterio f)</li>
+  <li>Herramientas para manipular vídeo digital (criterio g)</li>
+  <li>Integración de elementos multimedia en documentos web (criterio h)</li>
+  <li>Conclusiones</li>
+</ol>
+
+<!-- 1. INTRODUCCIÓN -->
+<h2>1. Introducción al multimedia en diseño web</h2>
+<p>El diseño de interfaces web moderno requiere dominar no solo HTML y CSS, sino también el tratamiento de contenidos multimedia: imágenes, audio y vídeo. Estos elementos son fundamentales para crear experiencias de usuario atractivas, accesibles y de alto rendimiento.</p>
+<p>El Resultado de Aprendizaje 3 (RA3) del módulo de Diseño de Interfaces Web abarca desde la identificación de formatos y herramientas (criterios d-g) hasta la correcta integración de estos contenidos en documentos HTML (criterio h).</p>
+<p>Un buen diseñador web debe conocer las herramientas disponibles para cada tipo de medio, seleccionar los formatos más adecuados para web y garantizar que los contenidos sean accesibles y se carguen de forma eficiente.</p>
+
+<!-- 2. IMÁGENES -->
+<h2>2. Herramientas para manipular imágenes digitales</h2>
+<span class="criterio-label">RA3 criterio d) — Identificar herramientas para imágenes</span><br>
+<span class="criterio-label">RA3 criterio e) — Manejar herramientas de imágenes</span>
+
+<p class="section-intro">Las herramientas de edición de imágenes se dividen en dos grandes categorías: editores de <strong>imágenes rasterizadas</strong> (píxeles) y editores de <strong>gráficos vectoriales</strong>. Cada tipo tiene sus casos de uso específicos en diseño web.</p>
+
+<h3>2.1 Editores de imágenes rasterizadas</h3>
+<p>Las imágenes rasterizadas (bitmap) están formadas por píxeles. Son el tipo más habitual en fotografía y capturas de pantalla. Los formatos más usados en web son JPEG, PNG, WebP y AVIF.</p>
+
+<div class="tool-card">
+  <h4>GIMP (GNU Image Manipulation Program)</h4>
+  <p>Editor de imágenes rasterizadas libre y gratuito, multiplataforma. Ofrece herramientas profesionales: capas, máscaras, filtros, corrección de color y exportación a múltiples formatos incluyendo WebP.</p>
+  <div class="tags">
+    <span class="tag libre">Libre</span>
+    <span class="tag">Windows / macOS / Linux</span>
+    <span class="tag">gimp.org</span>
+  </div>
+</div>
+
+<div class="tool-card">
+  <h4>Adobe Photoshop</h4>
+  <p>El estándar de la industria para edición de imágenes. Permite retoque fotográfico avanzado, composición, diseño para web y exportación optimizada con «Guardar para web». Integración nativa con Adobe XD y After Effects.</p>
+  <div class="tags">
+    <span class="tag propietario">Propietario / Suscripción</span>
+    <span class="tag">Windows / macOS</span>
+  </div>
+</div>
+
+<div class="tool-card">
+  <h4>Photopea</h4>
+  <p>Editor online compatible con archivos PSD de Photoshop. Funciona directamente en el navegador, soporta capas, filtros y exportación a PNG, JPEG, WebP y SVG. Ideal cuando no se dispone de software instalado.</p>
+  <div class="tags">
+    <span class="tag online">Online / Gratuito</span>
+    <span class="tag">photopea.com</span>
+  </div>
+</div>
+
+<div class="tool-card">
+  <h4>Paint.NET</h4>
+  <p>Editor sencillo pero potente para Windows. Interfaz más accesible que GIMP, con soporte de capas, historial de deshacer ilimitado y extensión mediante plugins. Útil para ediciones rápidas.</p>
+  <div class="tags">
+    <span class="tag libre">Gratuito</span>
+    <span class="tag">Windows</span>
+  </div>
+</div>
+
+<h3>2.2 Editores de gráficos vectoriales</h3>
+<p>Los gráficos vectoriales (SVG) están definidos matemáticamente y escalan sin pérdida de calidad. Son ideales para iconos, logotipos, ilustraciones e interfaces web donde se requieren diferentes resoluciones.</p>
+
+<div class="tool-card">
+  <h4>Inkscape</h4>
+  <p>Editor de gráficos vectoriales libre y gratuito. Trabaja nativamente con SVG, el estándar web. Permite crear y editar ilustraciones, iconos y logos que se integran directamente en HTML o CSS.</p>
+  <div class="tags">
+    <span class="tag libre">Libre</span>
+    <span class="tag">Windows / macOS / Linux</span>
+    <span class="tag">inkscape.org</span>
+  </div>
+</div>
+
+<div class="tool-card">
+  <h4>Figma</h4>
+  <p>Herramienta de diseño de interfaces basada en la nube. Permite diseñar componentes, prototipos y sistemas de diseño de forma colaborativa. Exporta SVG, PNG y CSS para implementación web directa.</p>
+  <div class="tags">
+    <span class="tag online">Online / Freemium</span>
+    <span class="tag">figma.com</span>
+  </div>
+</div>
+
+<div class="tool-card">
+  <h4>Adobe Illustrator</h4>
+  <p>Estándar profesional para gráficos vectoriales. Exporta a SVG optimizado para web y permite crear ilustraciones de alta complejidad. Se integra con Photoshop y XD en el flujo de trabajo Adobe.</p>
+  <div class="tags">
+    <span class="tag propietario">Propietario / Suscripción</span>
+    <span class="tag">Windows / macOS</span>
+  </div>
+</div>
+
+<h3>2.3 Herramientas de optimización de imágenes</h3>
+<p>La optimización de imágenes es clave para el rendimiento web. Reducir el peso sin pérdida perceptible de calidad mejora los tiempos de carga y el SEO.</p>
+
+<table>
+  <tr>
+    <th>Herramienta</th>
+    <th>Tipo</th>
+    <th>Función principal</th>
+    <th>URL</th>
+  </tr>
+  <tr>
+    <td>Squoosh</td>
+    <td>Online / PWA</td>
+    <td>Compresión visual comparativa (WebP, AVIF, JPEG XL)</td>
+    <td>squoosh.app</td>
+  </tr>
+  <tr>
+    <td>TinyPNG / TinyJPG</td>
+    <td>Online / API</td>
+    <td>Compresión con pérdida mínima de PNG y JPEG</td>
+    <td>tinypng.com</td>
+  </tr>
+  <tr>
+    <td>ImageMagick</td>
+    <td>CLI / Libre</td>
+    <td>Conversión y transformación por lotes en servidor</td>
+    <td>imagemagick.org</td>
+  </tr>
+  <tr>
+    <td>Sharp (Node.js)</td>
+    <td>Librería</td>
+    <td>Procesamiento de imágenes de alto rendimiento en backend</td>
+    <td>npm: sharp</td>
+  </tr>
+</table>
+
+<h3>2.4 Formatos de imagen para web</h3>
+<table>
+  <tr>
+    <th>Formato</th>
+    <th>Compresión</th>
+    <th>Transparencia</th>
+    <th>Uso recomendado</th>
+  </tr>
+  <tr>
+    <td>JPEG / JPG</td>
+    <td>Con pérdida</td>
+    <td>No</td>
+    <td>Fotografías, fondos</td>
+  </tr>
+  <tr>
+    <td>PNG</td>
+    <td>Sin pérdida</td>
+    <td>Sí (alpha)</td>
+    <td>Iconos, capturas, transparencias</td>
+  </tr>
+  <tr>
+    <td>WebP</td>
+    <td>Con/sin pérdida</td>
+    <td>Sí</td>
+    <td>Formato moderno, sustituto de JPEG/PNG</td>
+  </tr>
+  <tr>
+    <td>AVIF</td>
+    <td>Con pérdida</td>
+    <td>Sí</td>
+    <td>Mejor compresión que WebP, emergente</td>
+  </tr>
+  <tr>
+    <td>SVG</td>
+    <td>Vectorial</td>
+    <td>Sí</td>
+    <td>Iconos, logos, ilustraciones escalables</td>
+  </tr>
+  <tr>
+    <td>GIF</td>
+    <td>Con pérdida</td>
+    <td>Binaria</td>
+    <td>Animaciones simples (limitado a 256 colores)</td>
+  </tr>
+</table>
+
+<!-- 3. AUDIO -->
+<h2>3. Herramientas para manipular audio digital</h2>
+<span class="criterio-label">RA3 criterio f) — Identificar herramientas para audio</span>
+
+<p class="section-intro">El audio en la web se usa para efectos de sonido, música de fondo, podcasts y narración. Es importante elegir el formato correcto y optimizar el peso del archivo para no penalizar la velocidad de carga.</p>
+
+<div class="tool-card">
+  <h4>Audacity</h4>
+  <p>El editor de audio multipista más popular de código abierto. Permite grabar, editar, cortar, aplicar efectos (ecualización, compresión, normalización, eliminación de ruido) y exportar a MP3, OGG, WAV y FLAC. Es multiplataforma y muy utilizado en producción de podcasts.</p>
+  <div class="tags">
+    <span class="tag libre">Libre / Código abierto</span>
+    <span class="tag">Windows / macOS / Linux</span>
+    <span class="tag">audacityteam.org</span>
+  </div>
+</div>
+
+<div class="tool-card">
+  <h4>Adobe Audition</h4>
+  <p>Estación de trabajo de audio profesional de Adobe. Incluye edición multipista, restauración de audio, mezcla y masterización. Se integra con Premiere Pro para la edición de audio en proyectos de vídeo.</p>
+  <div class="tags">
+    <span class="tag propietario">Propietario / Suscripción</span>
+    <span class="tag">Windows / macOS</span>
+  </div>
+</div>
+
+<div class="tool-card">
+  <h4>GarageBand</h4>
+  <p>DAW (Digital Audio Workstation) de Apple, gratuito para macOS e iOS. Ideal para crear música, podcasts y efectos sonoros para web. Exporta a MP3, AAC y AIFF.</p>
+  <div class="tags">
+    <span class="tag libre">Gratuito</span>
+    <span class="tag">macOS / iOS</span>
+  </div>
+</div>
+
+<div class="tool-card">
+  <h4>Soundtrap (Spotify)</h4>
+  <p>DAW online basado en navegador. Permite grabar, editar y colaborar en tiempo real sin instalar software. Útil para trabajos colaborativos y proyectos de clase.</p>
+  <div class="tags">
+    <span class="tag online">Online / Freemium</span>
+    <span class="tag">soundtrap.com</span>
+  </div>
+</div>
+
+<h3>3.1 Formatos de audio para web</h3>
+<table>
+  <tr>
+    <th>Formato</th>
+    <th>Compresión</th>
+    <th>Compatibilidad</th>
+    <th>Uso recomendado</th>
+  </tr>
+  <tr>
+    <td>MP3</td>
+    <td>Con pérdida</td>
+    <td>Universal</td>
+    <td>Música, podcasts — el más compatible</td>
+  </tr>
+  <tr>
+    <td>OGG Vorbis</td>
+    <td>Con pérdida</td>
+    <td>Todos excepto Safari</td>
+    <td>Alternativa libre a MP3, mejor calidad/tamaño</td>
+  </tr>
+  <tr>
+    <td>AAC</td>
+    <td>Con pérdida</td>
+    <td>Amplia</td>
+    <td>Estándar en dispositivos Apple</td>
+  </tr>
+  <tr>
+    <td>WAV</td>
+    <td>Sin pérdida</td>
+    <td>Universal</td>
+    <td>Audio sin compresión, archivos muy grandes</td>
+  </tr>
+  <tr>
+    <td>WebM Audio</td>
+    <td>Con pérdida</td>
+    <td>Chromium / Firefox</td>
+    <td>Audio en contenedores WebM</td>
+  </tr>
+</table>
+
+<div class="warn-box">
+  <strong>Consejo:</strong> Para máxima compatibilidad web, es recomendable ofrecer el audio en dos formatos: OGG para Firefox/Chrome y MP3 como fallback para Safari, utilizando múltiples elementos <code>&lt;source&gt;</code> dentro de <code>&lt;audio&gt;</code>.
+</div>
+
+<!-- 4. VÍDEO -->
+<h2>4. Herramientas para manipular vídeo digital</h2>
+<span class="criterio-label">RA3 criterio g) — Identificar y manejar herramientas de vídeo</span>
+
+<p class="section-intro">El vídeo es el tipo de contenido multimedia de mayor impacto visual y también el más pesado. Para web es fundamental comprimir y convertir a los formatos adecuados, así como considerar si alojar el vídeo en servicios externos (YouTube, Vimeo) o directamente.</p>
+
+<div class="tool-card">
+  <h4>DaVinci Resolve</h4>
+  <p>Editor de vídeo profesional gratuito de Blackmagic Design. Incluye edición no lineal, corrección de color avanzada (Fusion), mezcla de audio (Fairlight) y efectos visuales. Exporta a MP4/H.264, WebM y otros formatos web. Es la herramienta más completa disponible de forma gratuita.</p>
+  <div class="tags">
+    <span class="tag libre">Gratuito (versión completa)</span>
+    <span class="tag">Windows / macOS / Linux</span>
+    <span class="tag">blackmagicdesign.com</span>
+  </div>
+</div>
+
+<div class="tool-card">
+  <h4>Adobe Premiere Pro</h4>
+  <p>Referente de la industria audiovisual. Permite edición multicámara, integración con After Effects para motion graphics, y exportación mediante Adobe Media Encoder a todos los formatos web. Se integra con Photoshop e Illustrator para gráficos.</p>
+  <div class="tags">
+    <span class="tag propietario">Propietario / Suscripción</span>
+    <span class="tag">Windows / macOS</span>
+  </div>
+</div>
+
+<div class="tool-card">
+  <h4>Kdenlive</h4>
+  <p>Editor de vídeo libre y multiplataforma basado en FFmpeg y MLT. Soporta múltiples pistas de audio y vídeo, efectos, transiciones y exportación a MP4, WebM y otros formatos. Es la opción libre más completa para Linux.</p>
+  <div class="tags">
+    <span class="tag libre">Libre / Código abierto</span>
+    <span class="tag">Windows / macOS / Linux</span>
+    <span class="tag">kdenlive.org</span>
+  </div>
+</div>
+
+<div class="tool-card">
+  <h4>OpenShot</h4>
+  <p>Editor de vídeo libre con interfaz sencilla. Ideal para principiantes. Soporta efectos 3D con Blender, animaciones, transiciones y exportación a múltiples formatos incluyendo WebM y MP4.</p>
+  <div class="tags">
+    <span class="tag libre">Libre / Código abierto</span>
+    <span class="tag">Windows / macOS / Linux</span>
+  </div>
+</div>
+
+<div class="tool-card">
+  <h4>FFmpeg</h4>
+  <p>Herramienta de línea de comandos para conversión y procesamiento de vídeo y audio. Es la base de la mayoría de herramientas de vídeo. Permite convertir a WebM, MP4/H.264, H.265, extraer fotogramas, cambiar resolución y tasa de bits de forma eficiente.</p>
+  <div class="tags">
+    <span class="tag libre">Libre / Código abierto</span>
+    <span class="tag">Windows / macOS / Linux / CLI</span>
+    <span class="tag">ffmpeg.org</span>
+  </div>
+</div>
+
+<h3>4.1 Formatos de vídeo para web</h3>
+<table>
+  <tr>
+    <th>Formato</th>
+    <th>Contenedor</th>
+    <th>Códec vídeo</th>
+    <th>Compatibilidad</th>
+    <th>Uso</th>
+  </tr>
+  <tr>
+    <td>MP4 (H.264)</td>
+    <td>.mp4</td>
+    <td>H.264 (AVC)</td>
+    <td>Universal</td>
+    <td>Estándar web, máxima compatibilidad</td>
+  </tr>
+  <tr>
+    <td>MP4 (H.265)</td>
+    <td>.mp4</td>
+    <td>H.265 (HEVC)</td>
+    <td>Moderna</td>
+    <td>Mejor compresión que H.264, Safari/Edge</td>
+  </tr>
+  <tr>
+    <td>WebM</td>
+    <td>.webm</td>
+    <td>VP8 / VP9 / AV1</td>
+    <td>Chrome/Firefox</td>
+    <td>Formato libre, buena compresión</td>
+  </tr>
+  <tr>
+    <td>OGG</td>
+    <td>.ogv</td>
+    <td>Theora</td>
+    <td>Firefox</td>
+    <td>Fallback libre, en desuso</td>
+  </tr>
+</table>
+
+<div class="info-box">
+  <strong>Estrategia recomendada:</strong> Usar MP4 (H.264) como fuente principal por su compatibilidad universal, y ofrecer WebM como alternativa para navegadores modernos. Considerar servicios de streaming (YouTube, Vimeo) para vídeos largos, incrustándolos via iframe.
+</div>
+
+<!-- 5. INTEGRACIÓN EN WEB -->
+<h2>5. Integración de elementos multimedia en documentos web</h2>
+<span class="criterio-label">RA3 criterio h) — Integrar multimedia en documentos web</span>
+
+<p class="section-intro">HTML5 proporciona elementos nativos para integrar imágenes, audio y vídeo de forma accesible y semántica. Es fundamental conocer los atributos de cada elemento y las mejores prácticas de rendimiento.</p>
+
+<h3>5.1 Imágenes con &lt;img&gt; y &lt;picture&gt;</h3>
+<p>El elemento <code>&lt;img&gt;</code> es la forma básica de incluir imágenes. Los atributos <code>srcset</code> y <code>sizes</code> permiten servir imágenes adaptadas a la resolución de pantalla (imágenes responsivas).</p>
+
+<div class="code-block">
+<span class="comment">&lt;!-- Imagen básica con texto alternativo obligatorio --&gt;</span>
+<span class="keyword">&lt;img</span> <span class="attr">src</span>=<span class="value">"imagen.webp"</span>
+     <span class="attr">alt</span>=<span class="value">"Descripción de la imagen"</span>
+     <span class="attr">width</span>=<span class="value">"800"</span> <span class="attr">height</span>=<span class="value">"600"</span>
+     <span class="attr">loading</span>=<span class="value">"lazy"</span><span class="keyword">&gt;</span>
+
+<span class="comment">&lt;!-- Imagen responsiva con srcset --&gt;</span>
+<span class="keyword">&lt;img</span> <span class="attr">src</span>=<span class="value">"imagen-800.webp"</span>
+     <span class="attr">srcset</span>=<span class="value">"imagen-400.webp 400w,
+             imagen-800.webp 800w,
+             imagen-1200.webp 1200w"</span>
+     <span class="attr">sizes</span>=<span class="value">"(max-width: 600px) 400px, 800px"</span>
+     <span class="attr">alt</span>=<span class="value">"Imagen responsiva"</span><span class="keyword">&gt;</span>
+
+<span class="comment">&lt;!-- Picture: formatos modernos con fallback --&gt;</span>
+<span class="keyword">&lt;picture&gt;</span>
+  <span class="keyword">&lt;source</span> <span class="attr">srcset</span>=<span class="value">"imagen.avif"</span> <span class="attr">type</span>=<span class="value">"image/avif"</span><span class="keyword">&gt;</span>
+  <span class="keyword">&lt;source</span> <span class="attr">srcset</span>=<span class="value">"imagen.webp"</span> <span class="attr">type</span>=<span class="value">"image/webp"</span><span class="keyword">&gt;</span>
+  <span class="keyword">&lt;img</span> <span class="attr">src</span>=<span class="value">"imagen.jpg"</span> <span class="attr">alt</span>=<span class="value">"Con fallback JPEG"</span><span class="keyword">&gt;</span>
+<span class="keyword">&lt;/picture&gt;</span>
+</div>
+
+<h3>5.2 Audio con &lt;audio&gt;</h3>
+<p>El elemento <code>&lt;audio&gt;</code> de HTML5 permite reproducir audio sin necesidad de plugins externos. Admite múltiples fuentes para garantizar la compatibilidad entre navegadores.</p>
+
+<div class="code-block">
+<span class="comment">&lt;!-- Reproductor de audio con controles del navegador --&gt;</span>
+<span class="keyword">&lt;audio</span> <span class="attr">controls</span> <span class="attr">preload</span>=<span class="value">"metadata"</span><span class="keyword">&gt;</span>
+  <span class="keyword">&lt;source</span> <span class="attr">src</span>=<span class="value">"audio.ogg"</span> <span class="attr">type</span>=<span class="value">"audio/ogg"</span><span class="keyword">&gt;</span>
+  <span class="keyword">&lt;source</span> <span class="attr">src</span>=<span class="value">"audio.mp3"</span> <span class="attr">type</span>=<span class="value">"audio/mpeg"</span><span class="keyword">&gt;</span>
+  Tu navegador no soporta el elemento audio.
+<span class="keyword">&lt;/audio&gt;</span>
+
+<span class="comment">&lt;!-- Audio con reproducción automática en bucle (ej: música de fondo) --&gt;</span>
+<span class="keyword">&lt;audio</span> <span class="attr">autoplay</span> <span class="attr">loop</span> <span class="attr">muted</span><span class="keyword">&gt;</span>
+  <span class="keyword">&lt;source</span> <span class="attr">src</span>=<span class="value">"background.ogg"</span> <span class="attr">type</span>=<span class="value">"audio/ogg"</span><span class="keyword">&gt;</span>
+  <span class="keyword">&lt;source</span> <span class="attr">src</span>=<span class="value">"background.mp3"</span> <span class="attr">type</span>=<span class="value">"audio/mpeg"</span><span class="keyword">&gt;</span>
+<span class="keyword">&lt;/audio&gt;</span>
+</div>
+
+<p>Atributos principales de <code>&lt;audio&gt;</code>:</p>
+<ul>
+  <li><code>controls</code>: muestra los controles del navegador (reproducir, pausa, volumen)</li>
+  <li><code>autoplay</code>: inicia la reproducción automáticamente (requiere <code>muted</code> en la mayoría de navegadores)</li>
+  <li><code>loop</code>: repite el audio indefinidamente</li>
+  <li><code>muted</code>: inicia silenciado</li>
+  <li><code>preload</code>: <em>none</em>, <em>metadata</em> o <em>auto</em> — controla cuánto se precarga</li>
+</ul>
+
+<h3>5.3 Vídeo con &lt;video&gt;</h3>
+<p>El elemento <code>&lt;video&gt;</code> permite incrustar vídeos directamente en la página. Como con el audio, se pueden incluir múltiples fuentes para diferentes navegadores.</p>
+
+<div class="code-block">
+<span class="comment">&lt;!-- Reproductor de vídeo responsivo --&gt;</span>
+<span class="keyword">&lt;video</span> <span class="attr">controls</span> <span class="attr">width</span>=<span class="value">"100%"</span>
+       <span class="attr">poster</span>=<span class="value">"miniatura.jpg"</span>
+       <span class="attr">preload</span>=<span class="value">"metadata"</span><span class="keyword">&gt;</span>
+  <span class="keyword">&lt;source</span> <span class="attr">src</span>=<span class="value">"video.webm"</span> <span class="attr">type</span>=<span class="value">"video/webm"</span><span class="keyword">&gt;</span>
+  <span class="keyword">&lt;source</span> <span class="attr">src</span>=<span class="value">"video.mp4"</span> <span class="attr">type</span>=<span class="value">"video/mp4"</span><span class="keyword">&gt;</span>
+  Tu navegador no soporta el elemento video.
+<span class="keyword">&lt;/video&gt;</span>
+
+<span class="comment">&lt;!-- Vídeo de fondo decorativo (sin controles, en bucle, silenciado) --&gt;</span>
+<span class="keyword">&lt;video</span> <span class="attr">autoplay</span> <span class="attr">loop</span> <span class="attr">muted</span> <span class="attr">playsinline</span>
+       <span class="attr">style</span>=<span class="value">"width:100%; height:100vh; object-fit:cover;"</span><span class="keyword">&gt;</span>
+  <span class="keyword">&lt;source</span> <span class="attr">src</span>=<span class="value">"hero.webm"</span> <span class="attr">type</span>=<span class="value">"video/webm"</span><span class="keyword">&gt;</span>
+  <span class="keyword">&lt;source</span> <span class="attr">src</span>=<span class="value">"hero.mp4"</span> <span class="attr">type</span>=<span class="value">"video/mp4"</span><span class="keyword">&gt;</span>
+<span class="keyword">&lt;/video&gt;</span>
+
+<span class="comment">&lt;!-- Vídeo de YouTube incrustado con iframe --&gt;</span>
+<span class="keyword">&lt;iframe</span>
+  <span class="attr">src</span>=<span class="value">"https://www.youtube.com/embed/VIDEO_ID"</span>
+  <span class="attr">width</span>=<span class="value">"560"</span> <span class="attr">height</span>=<span class="value">"315"</span>
+  <span class="attr">title</span>=<span class="value">"Descripción del vídeo"</span>
+  <span class="attr">loading</span>=<span class="value">"lazy"</span>
+  <span class="attr">allowfullscreen</span><span class="keyword">&gt;</span>
+<span class="keyword">&lt;/iframe&gt;</span>
+</div>
+
+<p>Atributos principales de <code>&lt;video&gt;</code>:</p>
+<ul>
+  <li><code>controls</code>: muestra los controles de reproducción</li>
+  <li><code>poster</code>: imagen que se muestra antes de reproducir el vídeo</li>
+  <li><code>autoplay</code>: requiere <code>muted</code> en navegadores modernos por políticas de autoplay</li>
+  <li><code>playsinline</code>: en iOS, evita que el vídeo se abra en pantalla completa automáticamente</li>
+  <li><code>width</code> / <code>height</code>: establecer estas dimensiones reserva espacio y evita el Cumulative Layout Shift (CLS)</li>
+</ul>
+
+<h3>5.4 Accesibilidad en contenidos multimedia</h3>
+<p>La accesibilidad es obligatoria en diseño web según las pautas WCAG. Para multimedia:</p>
+<ul>
+  <li><strong>Imágenes:</strong> el atributo <code>alt</code> debe describir el contenido (imágenes decorativas usan <code>alt=""</code>)</li>
+  <li><strong>Audio:</strong> proporcionar transcripciones escritas del contenido</li>
+  <li><strong>Vídeo:</strong> incluir subtítulos con <code>&lt;track&gt;</code> (formato WebVTT) y, para contenido complejo, audiodescripción</li>
+</ul>
+
+<div class="code-block">
+<span class="comment">&lt;!-- Vídeo accesible con subtítulos --&gt;</span>
+<span class="keyword">&lt;video</span> <span class="attr">controls</span><span class="keyword">&gt;</span>
+  <span class="keyword">&lt;source</span> <span class="attr">src</span>=<span class="value">"video.mp4"</span> <span class="attr">type</span>=<span class="value">"video/mp4"</span><span class="keyword">&gt;</span>
+  <span class="keyword">&lt;track</span> <span class="attr">kind</span>=<span class="value">"subtitles"</span>
+         <span class="attr">src</span>=<span class="value">"subtitulos-es.vtt"</span>
+         <span class="attr">srclang</span>=<span class="value">"es"</span>
+         <span class="attr">label</span>=<span class="value">"Español"</span>
+         <span class="attr">default</span><span class="keyword">&gt;</span>
+<span class="keyword">&lt;/video&gt;</span>
+</div>
+
+<h3>5.5 Optimización y rendimiento</h3>
+<p>El rendimiento es un criterio clave en diseño web. Algunas buenas prácticas para multimedia:</p>
+<ul>
+  <li><strong>Lazy loading</strong>: usar <code>loading="lazy"</code> en imágenes fuera del viewport inicial</li>
+  <li><strong>Dimensiones explícitas</strong>: siempre especificar <code>width</code> y <code>height</code> para evitar CLS</li>
+  <li><strong>Formatos modernos</strong>: preferir WebP/AVIF para imágenes y WebM/H.264 para vídeo</li>
+  <li><strong>CDN</strong>: servir contenido multimedia desde una CDN reduce la latencia</li>
+  <li><strong>Vídeos externos</strong>: para vídeos largos, usar YouTube/Vimeo con carga diferida (<em>facade pattern</em>)</li>
+  <li><strong>Preconnect</strong>: usar <code>&lt;link rel="preconnect"&gt;</code> para recursos de terceros</li>
+</ul>
+
+<!-- 6. CONCLUSIONES -->
+<h2>6. Conclusiones</h2>
+<p>El correcto manejo de herramientas multimedia y su integración en documentos web es una competencia fundamental del Diseñador de Interfaces Web. Este trabajo ha repasado:</p>
+<ul>
+  <li>Los principales editores de imágenes rasterizadas (GIMP, Photoshop, Photopea) y vectoriales (Inkscape, Figma), así como herramientas de optimización como Squoosh o TinyPNG.</li>
+  <li>Los editores de audio (Audacity, Adobe Audition, GarageBand) y los formatos más usados en web (MP3, OGG, AAC).</li>
+  <li>Los editores de vídeo (DaVinci Resolve, Kdenlive, FFmpeg) y los formatos web óptimos (MP4/H.264, WebM).</li>
+  <li>La integración de contenidos multimedia usando los elementos HTML5 <code>&lt;img&gt;</code>, <code>&lt;picture&gt;</code>, <code>&lt;audio&gt;</code> y <code>&lt;video&gt;</code>, junto con las mejores prácticas de accesibilidad (atributo <code>alt</code>, subtítulos con <code>&lt;track&gt;</code>) y rendimiento (lazy loading, formatos modernos, dimensiones explícitas).</li>
+</ul>
+<p>La elección de la herramienta adecuada y el formato correcto no es un detalle menor: tiene un impacto directo en la experiencia de usuario, el SEO y la accesibilidad del sitio web.</p>
+
+</div>
+</body>
+</html>
