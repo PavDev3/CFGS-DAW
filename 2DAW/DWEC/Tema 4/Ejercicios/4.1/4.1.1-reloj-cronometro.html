@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Control Temporal — Laboratorio Informático</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0f1117;
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      padding: 2rem;
+    }
+
+    h1 {
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #64748b;
+    }
+
+    .panel {
+      background: #1e2130;
+      border: 1px solid #2d3148;
+      border-radius: 1rem;
+      padding: 2.5rem 3rem;
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .panel-title {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    /* Reloj */
+    #reloj {
+      font-size: 3.5rem;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #38bdf8;
+      text-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
+    }
+
+    /* Cronómetro */
+    #cronometro-display {
+      font-size: 3.5rem;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #a78bfa;
+      text-shadow: 0 0 24px rgba(167, 139, 250, 0.35);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    button {
+      padding: 0.6rem 1.4rem;
+      border: none;
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+
+    button:active { transform: scale(0.96); }
+    button:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+
+    #btnIniciar  { background: #22c55e; color: #052e16; }
+    #btnPausar   { background: #f59e0b; color: #1c1407; }
+    #btnReiniciar { background: #ef4444; color: #1c0101; }
+
+    hr {
+      width: 100%;
+      border: none;
+      border-top: 1px solid #2d3148;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Panel de Control Temporal · Laboratorio Informático</h1>
+
+  <!-- Reloj del sistema -->
+  <div class="panel">
+    <span class="panel-title">Reloj del sistema</span>
+    <div id="reloj">00:00:00</div>
+  </div>
+
+  <!-- Cronómetro -->
+  <div class="panel">
+    <span class="panel-title">Cronómetro de práctica</span>
+    <div id="cronometro-display">0 s</div>
+    <div class="btn-group">
+      <button id="btnIniciar">Iniciar</button>
+      <button id="btnPausar">Pausar</button>
+      <button id="btnReiniciar">Reiniciar</button>
+    </div>
+  </div>
+
+  <script>
+    // ── Reloj del sistema ──────────────────────────────────────
+    function actualizarReloj() {
+      const ahora = new Date();
+      const hh = String(ahora.getHours()).padStart(2, '0');
+      const mm = String(ahora.getMinutes()).padStart(2, '0');
+      const ss = String(ahora.getSeconds()).padStart(2, '0');
+      document.getElementById('reloj').textContent = `${hh}:${mm}:${ss}`;
+    }
+    actualizarReloj();
+    setInterval(actualizarReloj, 1000);
+
+    // ── Cronómetro ────────────────────────────────────────────
+    let segundos = 0;
+    let idIntervalo = null;
+
+    const display    = document.getElementById('cronometro-display');
+    const btnIniciar  = document.getElementById('btnIniciar');
+    const btnPausar   = document.getElementById('btnPausar');
+    const btnReiniciar = document.getElementById('btnReiniciar');
+
+    function renderSegundos() {
+      display.textContent = `${segundos} s`;
+    }
+
+    btnIniciar.addEventListener('click', () => {
+      idIntervalo = setInterval(() => {
+        segundos++;
+        renderSegundos();
+      }, 1000);
+      btnIniciar.disabled = true;
+    });
+
+    btnPausar.addEventListener('click', () => {
+      clearInterval(idIntervalo);
+      idIntervalo = null;
+      btnIniciar.disabled = false;
+    });
+
+    btnReiniciar.addEventListener('click', () => {
+      clearInterval(idIntervalo);
+      idIntervalo = null;
+      segundos = 0;
+      renderSegundos();
+      btnIniciar.disabled = false;
+    });
+  </script>
+</body>
+</html>
