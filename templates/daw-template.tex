@@ -1,0 +1,148 @@
+% ============================================================
+% Plantilla base CFGS DAW - IES Kursaal
+% Usar con: docker run --rm -v $(pwd):/work daw-latex:latest <archivo>.tex
+% ============================================================
+\documentclass[a4paper,12pt]{article}
+
+% --- Encoding & Language ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{lmodern}
+
+% --- Layout ---
+\usepackage[top=2.5cm, bottom=2.5cm, left=3cm, right=3cm]{geometry}
+
+% --- Colors ---
+\usepackage{xcolor}
+\definecolor{ipe}{RGB}{124, 58, 237}
+\definecolor{ipedark}{RGB}{76, 29, 149}
+\definecolor{ipebg}{RGB}{245, 243, 255}
+\definecolor{textmain}{RGB}{26, 26, 46}
+\definecolor{textgray}{RGB}{100, 116, 139}
+
+% --- Section styling ---
+\usepackage{titlesec}
+\usepackage{titling}
+
+\titleformat{\section}
+  {\large\bfseries\color{textmain}}{\thesection.}{0.5em}{}
+  [\vspace{2pt}\textcolor{ipe}{\titlerule[1.2pt]}]
+
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{ipedark}}{\thesubsection}{0.5em}{}
+
+% --- Tables ---
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{colortbl}
+
+% --- Lists ---
+\usepackage{enumitem}
+\setlist[itemize]{noitemsep, topsep=4pt}
+\setlist[enumerate]{noitemsep, topsep=4pt}
+
+% --- Hyperlinks ---
+\usepackage[hidelinks]{hyperref}
+
+% --- Boxes ---
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\newtcolorbox{infobox}{
+  colback=ipebg, colframe=ipe,
+  leftrule=3pt, rightrule=0pt, toprule=0pt, bottomrule=0pt,
+  boxsep=0pt, left=8pt, right=8pt, top=8pt, bottom=8pt, arc=2pt
+}
+
+% --- Code (si se necesita) ---
+\usepackage{listings}
+\lstset{
+  basicstyle=\small\ttfamily,
+  backgroundcolor=\color{ipebg},
+  frame=none, breaklines=true,
+  keywordstyle=\bfseries\color{ipe}
+}
+
+% --- Header/footer ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\small\textcolor{textgray}{\thepage}}
+
+% --- Title format ---
+\pretitle{\begin{center}\Large\bfseries\color{ipe}}
+\posttitle{\par\end{center}}
+\preauthor{\begin{center}\small\color{textgray}}
+\postauthor{\end{center}}
+\predate{}
+\postdate{%
+  \vspace{-10pt}{\color{ipe}\hrule height 1.5pt}\vspace{20pt}%
+}
+
+% ============================================================
+% DATOS DEL TRABAJO - rellenar en cada documento
+% ============================================================
+\newcommand{\modulo}{Nombre del módulo}        % ej: Diseño de Interfaces Web
+\newcommand{\tema}{Tema N}                     % ej: Tema 4
+\newcommand{\tituloTrabajo}{Título del trabajo}
+\newcommand{\evaluacion}{RA? criterio ?}       % ej: RA3 criterio a)
+\newcommand{\autor}{Pablo Núñez Fernández}
+\newcommand{\curso}{2026-2027}
+
+\title{\tituloTrabajo}
+\author{%
+  \evaluacion{} · \modulo{} · \tema{}\\
+  IES Kursaal · 2º DAW · \autor{} · Curso \curso{}%
+}
+\date{}
+
+% ============================================================
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+% ============================================================
+% CONTENIDO - editar aquí
+% ============================================================
+
+\section{Primera sección}
+
+Texto de la primera sección.
+
+\subsection{Subsección}
+
+Texto de la subsección.
+
+\begin{itemize}
+  \item Elemento 1
+  \item Elemento 2
+\end{itemize}
+
+\begin{infobox}
+  Texto de un cuadro informativo destacado.
+\end{infobox}
+
+% Tabla de ejemplo
+\begin{center}
+\begin{tabular}{lll}
+  \rowcolor{ipe}\color{white}\textbf{Col 1} & \color{white}\textbf{Col 2} & \color{white}\textbf{Col 3} \\
+  \rowcolor{ipebg} Dato A & Dato B & Dato C \\
+  Dato D & Dato E & Dato F \\
+\end{tabular}
+\end{center}
+
+\section{Conclusión}
+
+Texto de conclusión.
+
+% ============================================================
+\vfill
+\begin{center}
+  \small\textcolor{textgray}{%
+    \autor{} · 2º DAW · \modulo{} · \tema{} · IES Kursaal · Curso \curso{}\\
+    Evaluación: \evaluacion{}
+  }
+\end{center}
+
+\end{document}
