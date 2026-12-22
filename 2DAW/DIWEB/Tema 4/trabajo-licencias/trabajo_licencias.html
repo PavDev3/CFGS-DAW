@@ -10,87 +10,121 @@
       font-family: 'Segoe UI', Arial, sans-serif;
       font-size: 15px;
       line-height: 1.65;
-      color: #222;
+      color: #1a1a2e;
       background: #fff;
       max-width: 860px;
       margin: 0 auto;
-      padding: 40px 48px;
+      padding: 48px 56px;
     }
+
     h1 {
       font-size: 2em;
-      color: #1a3a5c;
-      border-bottom: 3px solid #1a3a5c;
-      padding-bottom: 10px;
-      margin-bottom: 6px;
+      font-weight: 700;
+      color: #7c3aed;
+      margin-bottom: 4px;
+      letter-spacing: -0.5px;
     }
     .meta {
       font-size: 0.88em;
-      color: #666;
-      margin-bottom: 36px;
-    }
-    h2 {
-      font-size: 1.25em;
-      color: #1a3a5c;
-      margin-top: 32px;
+      color: #64748b;
       margin-bottom: 10px;
-      border-left: 4px solid #2b7de9;
-      padding-left: 10px;
+      text-align: center;
+    }
+    .title-rule {
+      border: none;
+      border-top: 2px solid #7c3aed;
+      margin: 10px 0 36px 0;
+    }
+    h1 { text-align: center; }
+
+    h2 {
+      font-size: 1.18em;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-top: 36px;
+      margin-bottom: 4px;
+      page-break-after: avoid;
+    }
+    h2::after {
+      content: '';
+      display: block;
+      border-bottom: 1.5px solid #7c3aed;
+      margin-top: 5px;
+      margin-bottom: 10px;
     }
     h3 {
-      font-size: 1.05em;
-      color: #2b4a6f;
+      font-size: 1.03em;
+      font-weight: 600;
+      color: #4c1d95;
       margin-top: 20px;
       margin-bottom: 6px;
+      page-break-after: avoid;
     }
+
     p { margin-bottom: 10px; }
-    ul { margin: 8px 0 12px 20px; }
+    ul, ol { margin: 8px 0 12px 22px; }
     li { margin-bottom: 5px; }
+
     table {
       width: 100%;
       border-collapse: collapse;
-      margin: 16px 0;
+      margin: 16px 0 20px 0;
       font-size: 0.93em;
+      page-break-inside: avoid;
     }
     th {
-      background: #1a3a5c;
+      background: #7c3aed;
       color: #fff;
       padding: 8px 12px;
       text-align: left;
+      font-weight: 600;
     }
     td {
       padding: 7px 12px;
-      border-bottom: 1px solid #dde;
+      border-bottom: 1px solid #e2d9f3;
     }
-    tr:nth-child(even) td { background: #f4f7fc; }
+    tr:nth-child(even) td { background: #f5f3ff; }
+
     .cc-badge {
       display: inline-block;
-      background: #f0f4ff;
-      border: 1px solid #2b7de9;
-      border-radius: 4px;
-      padding: 2px 8px;
+      background: #f5f3ff;
+      border: 1px solid #7c3aed;
+      border-radius: 3px;
+      padding: 1px 7px;
       font-size: 0.85em;
       font-weight: bold;
-      color: #1a3a5c;
+      color: #4c1d95;
       margin-right: 4px;
     }
-    .box {
-      background: #f0f4ff;
-      border-left: 4px solid #2b7de9;
-      border-radius: 0 6px 6px 0;
+    .info-box {
+      background: #f5f3ff;
+      border-left: 3px solid #7c3aed;
       padding: 12px 16px;
       margin: 16px 0;
+      border-radius: 0 4px 4px 0;
+      page-break-inside: avoid;
     }
     .law-ref {
       font-style: italic;
       color: #555;
-      font-size: 0.9em;
     }
+
     footer {
       margin-top: 48px;
-      border-top: 1px solid #ccc;
+      border-top: 1px solid #e2d9f3;
       padding-top: 12px;
       font-size: 0.82em;
-      color: #888;
+      color: #64748b;
+      text-align: center;
+    }
+
+    @media print {
+      body { padding: 0; }
+      h2 { page-break-after: avoid; }
+      h3 { page-break-after: avoid; }
+      table { page-break-inside: avoid; }
+      .info-box { page-break-inside: avoid; }
+      p { orphans: 3; widows: 3; }
     }
   </style>
 </head>
@@ -98,9 +132,11 @@
 
 <h1>Trabajo de Licencias</h1>
 <p class="meta">
-  Derechos de la propiedad intelectual · Licencias · Ley de la propiedad intelectual · Derechos de autor<br>
-  Evaluación: RA3 criterio a) · Diseño de Interfaces Web 2º DAW · IES Kursaal
+  Derechos de la propiedad intelectual · Licencias · LPI · Derechos de autor<br>
+  Evaluación: RA3 criterio a) · Diseño de Interfaces Web 2º DAW · IES Kursaal<br>
+  Pablo Núñez Fernández · Curso 2026-2027
 </p>
+<hr class="title-rule">
 
 <h2>1. Propiedad intelectual: concepto</h2>
 <p>
@@ -137,7 +173,7 @@
   <li><strong>Transformación</strong>: traducir, adaptar, hacer versiones derivadas.</li>
 </ul>
 
-<div class="box">
+<div class="info-box">
   <strong>Duración del copyright en España:</strong> los derechos patrimoniales duran toda la vida del autor
   más <strong>70 años</strong> tras su muerte. Transcurrido ese plazo, la obra pasa al <em>dominio público</em>
   y cualquiera puede usarla libremente.
